@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test - StockVision LSTM</title>
+    <style>
+        body {
+            background: #111;
+            color: #eee;
+            font-family: Arial;
+            padding: 20px;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+        }
+        .box {
+            background: #222;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        pre {
+            background: #000;
+            padding: 15px;
+            border-radius: 8px;
+            color: #0f0;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Test StockVision API</h1>
+
+<label>Enter Ticker:</label><br>
+<input id="ticker" value="AAPL" />
+<button onclick="testApi()">Test API</button>
+
+<div class="box">
+    <h2>API Response:</h2>
+    <pre id="output">Waiting...</pre>
+</div>
+
+<script>
+async function testApi() {
+    const ticker = document.getElementById("ticker").value;
+    const url = `http://127.0.0.1:5000/api/analyze?ticker=${ticker}&investment=1000`;
+
+    document.getElementById("output").textContent = "Loading...";
+
+    try {
+        const res = await fetch(url);
+        const data = await res.json();
+
+        document.getElementById("output").textContent =
+            JSON.stringify(data, null, 2);
+    } catch (err) {
+        document.getElementById("output").textContent =
+            "Error connecting to API:\n" + err;
+    }
+}
+</script>
+
+</body>
+</html>
